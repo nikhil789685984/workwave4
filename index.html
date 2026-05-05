@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WorkWave - Job Portal</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Premium Modal Styles */
+.modal-overlay {
+  visibility: hidden;
+  opacity: 0;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.7);
+  backdrop-filter: blur(5px);
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 450px;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.5);
+  position: relative;
+  transform: translateY(-20px);
+  transition: all 0.3s ease;
+}
+.modal-overlay[style*="visibility: visible"] .modal-content {
+  transform: translateY(0);
+}
+.close-btn {
+  position: absolute;
+  right: 20px;
+  top: 15px;
+  font-size: 28px;
+  cursor: pointer;
+  color: #777;
+  line-height: 1;
+}
+.close-btn:hover { color: #ff4b2b; }
+#subBtn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(255,215,0,0.6) !important;
+}
+.premium-section {
+  background: linear-gradient(135deg, #141e30, #243b55);
+  padding: 80px 20px;
+}
+.hide-job { display: none !important; }
+/* Dark Mode Styles */
+body.dark-mode { background: #121212 !important; color: #ffffff !important; }
+body.dark-mode header { background: #1e1e1e !important; box-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+body.dark-mode .nav a { color: #fff !important; }
+body.dark-mode .section-title { color: #fff !important; }
+body.dark-mode .category-card, body.dark-mode .job-card, body.dark-mode .company, body.dark-mode .testimonial, body.dark-mode .step { background: #1e1e1e !important; color: #fff !important; border: 1px solid #333 !important; box-shadow: 0 4px 15px rgba(0,0,0,0.5) !important; }
+body.dark-mode .job-card p, body.dark-mode .category-card p, body.dark-mode .step p, body.dark-mode .job-loc { color: #bbb !important; }
+body.dark-mode .available-jobs-section, body.dark-mode .post-job-section, body.dark-mode .how-it-works { background: #121212 !important; }
+body.dark-mode #darkModeToggle { color: #fff !important; }
+body.dark-mode input, body.dark-mode textarea, body.dark-mode select { background: #333 !important; color: #fff !important; border-color: #444 !important; }
+body.dark-mode .premium-box { background: #1e1e1e !important; }
+body.dark-mode #bookmarkDropdown { background: #1e1e1e !important; border-color: #333 !important; }
+body.dark-mode #bookmarkDropdown h4, body.dark-mode #bookmarkList { color: #fff !important; border-bottom-color: #333 !important; }
+body.dark-mode #bookmarkToggle { color: #fff !important; }
+</style>
+</head>
+
+<body>
+<header>
+   
+<!-- Added overflow: visible so dropdown doesn't get clipped -->
+<div class="container nav" style="overflow: visible !important;">
+<div class="logo">
+    <img src="https://imgs.search.brave.com/wGmG9JyppXbIcugksCdhT0DUCaOf5htJggaVRPPLXRo/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG4u/dmVjdG9yc3RvY2su/Y29tL2kvNTAwcC84/MC83NS9vY2Vhbi13/YXZlLXN5bWJvbC12/ZWN0b3ItNzc1ODA3/NS5qcGc" alt="logo">
+    <h1>WorkWave</h1>
+</div>
+
+<nav>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#jobs">Jobs</a></li>
+<li><a href="#companies">Companies</a></li>
+<li><a href="#categories">Categories</a></li>
+<li><a href="#post-job">Post Job</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<div class="nav-buttons">
+<div id="bookmarkContainer" style="position: relative; display: inline-block;">
+  <button id="bookmarkToggle" class="nav-btn" style="background: transparent; color: #333; font-size: 20px; border: none; cursor: pointer; box-shadow: none; padding: 5px 10px;" title="Bookmarks">🔖</button>
+  <div id="bookmarkDropdown" style="visibility: hidden; opacity: 0; transform: translateY(-15px); transition: all 0.3s ease; position: absolute; right: 0; top: 45px; background: white; padding: 15px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); width: 250px; z-index: 1000; border: 1px solid #eee; max-height: 300px; overflow-y: auto; text-align: left;">
+    <h4 style="margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 5px; color: #333;">Saved Jobs</h4>
+    <div id="bookmarkList" style="font-size: 14px; color: #555;">No bookmarks yet.</div>
+  </div>
+</div>
+<button id="darkModeToggle" class="nav-btn" style="background: transparent; color: #333; font-size: 20px; border: none; cursor: pointer; box-shadow: none; padding: 5px 10px;" title="Toggle Dark Mode">🌙</button>
+<a href="login.html" class="nav-btn">Login</a>
+<a href="signup.html" class="nav-btn">Sign Up</a>
+</div>
+
+</div>
+</header>
+<div class="content">
+
+
+<section id="home" class="hero">
+<div class="container hero-content">
+
+<h2>Find Your Dream Job</h2>
+<h2 id="heroTitle">Find Your Dream Job</h2>
+<p>Thousands of jobs from top companies waiting for you</p>
+
+<div class="search-box">
+<input type="text" id="searchTitleInput" placeholder="Job title or keyword">
+<input type="text" id="searchLocationInput" placeholder="Location">
+<button id="searchBtn">Search Job</button>
+</div>
+
+</div>
+</section>
+
+<section id="categories" class="categories container">
+
+<h2 class="section-title">Popular Categories</h2>
+
+<div class="category-grid">
+
+<div class="category-card">
+<h3>Software Development</h3>
+<p>1200 Jobs Available</p>
+</div>
+
+<div class="category-card">
+<h3>Marketing</h3>
+<p>850 Jobs Available</p>
+</div>
+
+<div class="category-card">
+<h3>Finance</h3>
+<p>670 Jobs Available</p>
+</div>
+
+<div class="category-card">
+<h3>Design</h3>
+<p>430 Jobs Available</p>
+</div>
+
+<div class="category-card">
+<h3>Customer Support</h3>
+<p>540 Jobs Available</p>
+</div>
+
+<div class="category-card">
+<h3>Data Science</h3>
+<p>300 Jobs Available</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="jobs" class="jobs">
+
+<div class="container">
+
+<h2 class="section-title">Featured Jobs</h2>
+
+<div class="job-list">
+
+<div class="job-card">
+<h3>Frontend Developer</h3>
+<p>Google • Remote</p>
+<span>$6000/month</span>
+<button onclick="location.href='front-enddeveloper.html'">Apply</button>
+</div>
+
+<div class="job-card">
+<h3>Backend Engineer</h3>
+<p>Amazon • USA</p>
+<span>$7000/month</span>
+<button onclick="location.href='backend-developer.html'">Apply</button>
+</div>
+
+<div class="job-card">
+<h3>UI/UX Designer</h3>
+<p>Apple • Remote</p>
+<span>$5000/month</span>
+<button onclick="location.href='ui-designer.html'">Apply</button>
+</div>
+
+<div class="job-card">
+<h3>Data Analyst</h3>
+<p>Microsoft • India</p>
+<span>$4500/month</span>
+<button onclick="location.href='data-analyst.html'">Apply</button>
+</div>
+
+<div class="job-card">
+<h3>AI Engineer</h3>
+<p>OpenAI • Remote</p>
+<span>$9000/month</span>
+<button onclick="location.href='ai-enginer.html'">Apply</button>
+</div>
+
+<div class="job-card">
+<h3>DevOps Engineer</h3>
+<p>Netflix • Remote</p>
+<span>$8000/month</span>
+<button onclick="location.href='devops-enginer.html'">Apply</button>
+</div>
+
+<!-- Premium Exclusive Jobs -->
+<div class="job-card" style="border: 1px solid #ffd700; position: relative; background: rgba(255, 215, 0, 0.05);">
+<span style="position: absolute; top: -12px; right: -10px; background: #ffd700; color: #000; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: bold; box-shadow: 0 4px 10px rgba(255,215,0,0.4);">👑 Premium</span>
+<h3>Blockchain Developer</h3>
+<p>Web3 Corp • Remote</p>
+<span style="color: #ffd700;">$12000/month</span>
+<button class="premium-apply-btn" style="background: linear-gradient(45deg, #ffd700, #ffaa00); color: #000; font-weight: bold; box-shadow: 0 4px 10px rgba(255,215,0,0.3);">Apply Premium</button>
+</div>
+
+<div class="job-card" style="border: 1px solid #ffd700; position: relative; background: rgba(255, 215, 0, 0.05);">
+<span style="position: absolute; top: -12px; right: -10px; background: #ffd700; color: #000; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: bold; box-shadow: 0 4px 10px rgba(255,215,0,0.4);">👑 Premium</span>
+<h3>Cybersecurity Lead</h3>
+<p>Defend IT • USA</p>
+<span style="color: #ffd700;">$11000/month</span>
+<button class="premium-apply-btn" style="background: linear-gradient(45deg, #ffd700, #ffaa00); color: #000; font-weight: bold; box-shadow: 0 4px 10px rgba(255,215,0,0.3);">Apply Premium</button>
+</div>
+
+<div class="job-card" style="border: 1px solid #ffd700; position: relative; background: rgba(255, 215, 0, 0.05);">
+<span style="position: absolute; top: -12px; right: -10px; background: #ffd700; color: #000; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: bold; box-shadow: 0 4px 10px rgba(255,215,0,0.4);">👑 Premium</span>
+<h3>Cloud Architect</h3>
+<p>SkyNet • UK</p>
+<span style="color: #ffd700;">$15000/month</span>
+<button class="premium-apply-btn" style="background: linear-gradient(45deg, #ffd700, #ffaa00); color: #000; font-weight: bold; box-shadow: 0 4px 10px rgba(255,215,0,0.3);">Apply Premium</button>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="companies"  class="companies container">
+
+<h2 class="section-title">Top Companies Hiring</h2>
+<div class="company-grid">
+
+<div class="company">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg">
+    <a href="https://en.wikipedia.org/wiki/Google" target="_blank">Google</a>
+</div>
+
+<div class="company">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg">
+    <a href="https://en.wikipedia.org/wiki/Amazon_(company)" target="_blank">Amazon</a>
+</div>
+
+<div class="company">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg">
+    <a href="https://en.wikipedia.org/wiki/Apple_Inc." target="_blank">Apple</a>
+</div>
+
+<div class="company">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg">
+    <a href="https://en.wikipedia.org/wiki/Microsoft" target="_blank">Microsoft</a>
+</div>
+
+<div class="company">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Meta">
+    <a href="https://en.wikipedia.org/wiki/Meta_Platforms" target="_blank">Meta</a>
+</div>
+
+<div class="company">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg">
+    <a href="https://en.wikipedia.org/wiki/Netflix" target="_blank">Netflix</a>
+</div>
+
+</div>
+
+
+</section>
+
+<section class="testimonials">
+
+<div class="container">
+
+<h2 class="section-title">What Users Say</h2>
+
+<div class="testimonial-grid">
+
+<div class="testimonial">
+<p>"WorkWave helped me land my dream job in just two weeks!"</p>
+<h4>- Rahul Sharma</h4>
+</div>
+
+<div class="testimonial">
+<p>"Best job portal with amazing opportunities."</p>
+<h4>- Priya Mehta</h4>
+</div>
+
+<div class="testimonial">
+<p>"Very easy to use and lots of companies hiring."</p>
+<h4>- Aman Verma</h4>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="contact"  class="contact container">
+
+<h2 class="section-title">Contact Us</h2>
+
+<form class="contact-form" id="contactForm">
+
+<input type="text" id="contactName" placeholder="Your Name" required>
+<input type="email" id="contactEmail" placeholder="Email" required>
+<textarea id="contactMessage" placeholder="Message" required></textarea>
+
+<button type="submit">Send Message</button>
+<div id="contactMsgBox" style="margin-top: 15px; text-align: center; font-weight: bold; display: none;"></div>
+
+</form>
+
+</section>
+
+
+<section class="how-it-works">
+  <div class="container">
+    <h2 class="section-title">How It Works</h2>
+
+    <div class="steps">
+      <div class="step">
+        <h3>🔍 Search Jobs</h3>
+        <p>Find jobs based on your skills and interest.</p>
+      </div>
+
+      <div class="step">
+        <h3>📄 Apply</h3>
+        <p>Submit your application in just one click.</p>
+      </div>
+
+      <div class="step">
+        <h3>🎉 Get Hired</h3>
+        <p>Get selected and start your career.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Scroll target ke liye ID add ki hai -->
+<section id="available-jobs" class="available-jobs-section">
+  <div class="container">
+    <h2 class="section-title">Available Jobs</h2>
+    
+    
+    <div class="jobs-container">
+
+ 
+      <input type="radio" name="job-filter" id="all" checked>
+      <input type="radio" name="job-filter" id="frontend">
+      <input type="radio" name="job-filter" id="backend">
+      <input type="radio" name="job-filter" id="fullstack">
+
+
+      <div class="job-filters">
+        <label for="all" class="filter-btn">All Jobs</label>
+        <label for="frontend" class="filter-btn">Frontend Jobs</label>
+        <label for="backend" class="filter-btn">Backend Jobs</label>
+        <label for="fullstack" class="filter-btn">Fullstack Jobs</label>
+      </div>
+
+
+      <div class="job-grid">
+        <div class="job-card frontend">
+          <h3>React Developer</h3>
+          <p>Company: ABC Tech</p>
+          <p class="job-loc">Location: Bangalore</p>
+          <span>₹40,000/month</span>
+        </div>
+
+        <div class="job-card backend">
+          <h3>Node.js Developer</h3>
+          <p>Company: XYZ Soft</p>
+          <p class="job-loc">Location: Pune</p>
+          <span>₹45,000/month</span>
+        </div>
+
+        <div class="job-card frontend">
+          <h3>Angular Developer</h3>
+          <p>Company: QWE Solutions</p>
+          <p class="job-loc">Location: Remote</p>
+          <span>₹42,000/month</span>
+        </div>
+
+        <div class="job-card fullstack">
+          <h3>Fullstack Developer</h3>
+          <p>Company: TechWorld</p>
+          <p class="job-loc">Location: Mumbai</p>
+          <span>₹50,000/month</span>
+        </div>
+
+        <!-- Nayi jobs added -->
+        <div class="job-card backend">
+          <h3>Python Developer</h3>
+          <p>Company: DataCore</p>
+          <p class="job-loc">Location: Delhi</p>
+          <span>₹55,000/month</span>
+        </div>
+
+        <div class="job-card frontend">
+          <h3>Vue.js Developer</h3>
+          <p>Company: WebGen</p>
+          <p class="job-loc">Location: Gurgaon</p>
+          <span>₹38,000/month</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Post a Job Section -->
+<section id="post-job" class="post-job-section" style="padding: 80px 20px; background: #eef2ff;">
+  <div class="container">
+    <h2 class="section-title" style="text-align: center; margin-bottom: 40px; display: block;">Post a Job</h2>
+    <div style="max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+      <form id="postJobForm" style="display: flex; flex-direction: column; gap: 15px;">
+        <input type="text" id="pj-title" placeholder="Job Title (e.g. React Developer)" required style="padding: 12px; border: 1px solid #ccc; border-radius: 8px; outline: none;">
+        <input type="text" id="pj-company" placeholder="Company Name" required style="padding: 12px; border: 1px solid #ccc; border-radius: 8px; outline: none;">
+        <input type="text" id="pj-location" placeholder="Location" required style="padding: 12px; border: 1px solid #ccc; border-radius: 8px; outline: none;">
+        <input type="text" id="pj-salary" placeholder="Salary (e.g. ₹50,000/month)" required style="padding: 12px; border: 1px solid #ccc; border-radius: 8px; outline: none;">
+        <select id="pj-category" required style="padding: 12px; border: 1px solid #ccc; border-radius: 8px; background: white; outline: none;">
+          <option value="" disabled selected>Select Role/Category</option>
+          <option value="frontend">Frontend</option>
+          <option value="backend">Backend</option>
+          <option value="fullstack">Fullstack</option>
+        </select>
+        <button type="submit" style="padding: 15px; border: none; border-radius: 30px; background: linear-gradient(135deg, #0077ff, #00c6ff); color: white; font-weight: bold; cursor: pointer; transition: 0.3s; margin-top: 10px; box-shadow: 0 5px 15px rgba(0, 119, 255, 0.3);">Post Job</button>
+      </form>
+      <div id="pj-msgBox" style="margin-top: 15px; text-align: center; font-weight: bold; display: none;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Premium Section -->
+<section id="premium" class="premium-section">
+  <div class="container">
+    <div class="premium-box" style="background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(15px); padding: 50px 30px; border-radius: 20px; border: 1px solid rgba(255,215,0,0.4); box-shadow: 0 10px 40px rgba(0,0,0,0.3); max-width: 800px; margin: auto; text-align: center;">
+      <h2 style="color: #ffd700; font-size: 36px; margin-bottom: 15px; text-shadow: 0 2px 10px rgba(255,215,0,0.3);">👑 Upgrade to Premium</h2>
+      <p style="font-size: 18px; margin-bottom: 25px; opacity: 0.9; color: white;">Unlock exclusive features and supercharge your job search!</p>
+      <div class="premium-features" style="display: flex; justify-content: center; gap: 15px; margin-bottom: 30px; flex-wrap: wrap;">
+        <span style="background: rgba(0,0,0,0.4); padding: 10px 20px; border-radius: 30px; font-weight: bold; color: #00ffcc; font-size: 14px;">✔️ Unlimited Applications</span>
+        <span style="background: rgba(0,0,0,0.4); padding: 10px 20px; border-radius: 30px; font-weight: bold; color: #00ffcc; font-size: 14px;">✔️ Top Result in HR Search</span>
+        <span style="background: rgba(0,0,0,0.4); padding: 10px 20px; border-radius: 30px; font-weight: bold; color: #00ffcc; font-size: 14px;">✔️ Direct Interview Calls</span>
+      </div>
+      <button id="subBtn" style="background: linear-gradient(45deg, #ffd700, #ffaa00); color: #000; font-size: 18px; padding: 16px 45px; border: none; border-radius: 35px; cursor: pointer; font-weight: bold; transition: 0.3s; box-shadow: 0 5px 20px rgba(255,215,0,0.4);">Take Subscription</button>
+    </div>
+  </div>
+</section>
+
+<!-- Payment Modal -->
+<div id="paymentModal" class="modal-overlay">
+  <div class="modal-content payment-content">
+    <span class="close-btn" id="closePayment">&times;</span>
+    <h2 style="color: #333; margin-bottom: 10px; text-align: center;">💳 Premium Checkout</h2>
+    <p style="color: #ff4b2b; font-weight: bold; margin-bottom: 20px; font-size: 16px; text-align: center;">Take subscription to apply for more jobs!</p>
+    
+    <div class="upi-details" style="background: #f4f6f9; padding: 20px; border-radius: 15px; border: 1px dashed #0077ff; text-align: center;">
+      <p style="color: #555; margin-bottom: 15px; font-size: 14px;">Scan the QR or use the UPI ID below to pay <strong>₹499/month</strong></p>
+      
+      <!-- QR Code Image -->
+      <img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/QR_code_for_mobile_English_Wikipedia.svg" alt="UPI QR" style="width: 150px; height: 150px; margin: 0 auto 15px; border-radius: 10px; display: block; border: 5px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+      
+      <p style="font-size: 18px; font-weight: bold; color: #0077ff; margin-bottom: 5px;">UPI ID: workwave@ybl</p>
+      <p style="font-size: 12px; color: #777; margin: 0;">(Google Pay / PhonePe / Paytm)</p>
+    </div>
+
+    <button id="confirmPaymentBtn" style="width: 100%; margin-top: 20px; padding: 15px; border: none; border-radius: 30px; background: linear-gradient(45deg, #00c6ff, #0072ff); color: white; font-weight: bold; font-size: 16px; cursor: pointer; box-shadow: 0 5px 15px rgba(0, 119, 255, 0.3); transition: 0.3s;">I have paid (Confirm)</button>
+  </div>
+</div>
+
+<!-- Back to Top Button -->
+<button id="backToTopBtn" style="display: none; position: fixed; bottom: 30px; right: 30px; z-index: 99; font-size: 20px; border: none; outline: none; background: linear-gradient(135deg, #0077ff, #00c6ff); color: white; cursor: pointer; padding: 12px 18px; border-radius: 50%; box-shadow: 0 4px 15px rgba(0,119,255,0.4); transition: 0.3s; transform: scale(1);">⬆</button>
+
+</div>
+<footer>
+
+<div class="container footer-grid">
+
+<div class="footer-about">
+<h3>WorkWave</h3>
+<p>Your trusted job search platform helping thousands find their dream careers.</p>
+
+<div class="social-icons">
+<a>Instagram</a>
+<a>LinkedIn</a>
+<a>Twitter</a>
+</div>
+
+</div>
+
+<div class="footer-links">
+<h4>Quick Links</h4>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#jobs">Jobs</a></li>
+<li><a href="#companies">Companies</a></li>
+<li><a href="#categories">Categories</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</div>
+
+<div class="footer-links">
+<h4>Support</h4>
+<ul>
+<li><a>Help Center</a></li>
+<li><a>Privacy Policy</a></li>
+<li><a>Terms & Conditions</a></li>
+</ul>
+</div>
+
+<div class="newsletter">
+<h4>Subscribe</h4>
+<p>Get latest job updates</p>
+
+<div class="newsletter-box">
+<input type="email" placeholder="Enter your email">
+<button id="subscribeBtn">Subscribe</button>
+</div>
+
+</div>
+
+</div>
+
+<p class="copyright">
+© 2026 WorkWave. All Rights Reserved.
+</p>
+
+</footer>
+
+<script>
+  // Check Login Status and Update Header Dynamically
+  const isLoggedIn = localStorage.getItem('workwave_loggedIn');
+  const userData = JSON.parse(localStorage.getItem('workwave_user'));
+  const navButtons = document.querySelector('.nav-buttons');
+
+  if (isLoggedIn === 'true' && userData) {
+    navButtons.style.display = 'flex';
+    navButtons.style.alignItems = 'center';
+    const firstLetter = userData.name ? userData.name.charAt(0).toUpperCase() : 'U';
+    navButtons.innerHTML = `
+      <div id="bookmarkContainer" style="position: relative; display: inline-block;">
+        <button id="bookmarkToggle" class="nav-btn" style="background: transparent; color: #333; font-size: 20px; border: none; cursor: pointer; box-shadow: none; padding: 5px 10px;" title="Bookmarks">🔖</button>
+        <div id="bookmarkDropdown" style="visibility: hidden; opacity: 0; transform: translateY(-15px); transition: all 0.3s ease; position: absolute; right: 0; top: 45px; background: white; padding: 15px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); width: 250px; z-index: 1000; border: 1px solid #eee; max-height: 300px; overflow-y: auto; text-align: left;">
+          <h4 style="margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 5px; color: #333;">Saved Jobs</h4>
+          <div id="bookmarkList" style="font-size: 14px; color: #555;">No bookmarks yet.</div>
+        </div>
+      </div>
+      <button id="darkModeToggle" class="nav-btn" style="background: transparent; color: #333; font-size: 20px; border: none; cursor: pointer; box-shadow: none; padding: 5px 10px;" title="Toggle Dark Mode">🌙</button>
+      <div style="position: relative; display: inline-block; text-align: left;">
+        <!-- Navbar Profile Icon with Arrow -->
+        <div id="profileIcon" style="display: flex; align-items: center; gap: 8px; cursor: pointer; background: #fff; padding: 4px 12px 4px 4px; border-radius: 30px; border: 1px solid #eaeaea; transition: 0.3s; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+          <div style="width: 35px; height: 35px; border-radius: 50%; background: linear-gradient(135deg, #0077ff, #00c6ff); color: white; display: flex; justify-content: center; align-items: center; font-size: 16px; font-weight: bold;">
+            ${firstLetter}
+          </div>
+          <!-- Modern SVG Arrow -->
+          <svg id="profileArrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transition: transform 0.3s ease; margin-right: 4px;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </div>
+        
+        <!-- Dropdown Menu (Smooth Animation) -->
+        <div id="profileDropdown" style="visibility: hidden; opacity: 0; transform: translateY(-15px); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); position: absolute; right: 0; top: 55px; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); width: 220px; z-index: 1000; border: 1px solid #eee; text-align: center;">
+          <div style="width: 50px; height: 50px; margin: 0 auto 10px; border-radius: 50%; background: linear-gradient(135deg, #0077ff, #00c6ff); color: white; display: flex; justify-content: center; align-items: center; font-size: 22px; font-weight: bold; box-shadow: 0 4px 10px rgba(0, 119, 255, 0.3);">
+            ${firstLetter}
+          </div>
+          <span style="font-weight: 700; color: #333; display: block; font-size: 16px;">${userData.name}</span>
+          <span style="font-size: 13px; color: #0077ff; font-weight: 600; display: block; margin-bottom: 15px;">Current Role: Job Seeker</span>
+          <hr style="border: none; border-top: 1px solid #eee; margin-bottom: 15px;">
+          <a href="profile.html" style="display: block; background: #f4f6f9; color: #333; text-decoration: none; padding: 10px; border-radius: 20px; font-weight: bold; font-size: 14px; transition: 0.3s; margin-bottom: 10px; border: 1px solid #ddd;">👤 My Profile</a>
+          <a href="#" id="logoutBtn" style="display: block; background: #ff4b2b; color: white; text-decoration: none; padding: 10px; border-radius: 20px; font-weight: bold; font-size: 14px; transition: 0.3s; box-shadow: 0 4px 10px rgba(255, 75, 43, 0.3);">Logout</a>
+        </div>
+      </div>
+    `;
+    
+    // Profile Icon par click karne se Dropdown khulega/band hoga
+    document.getElementById('profileIcon').addEventListener('click', function(e) {
+        e.stopPropagation(); // Page ke doosre clicks isko affect na karein
+        const dropdown = document.getElementById('profileDropdown');
+        const arrow = document.getElementById('profileArrow');
+        if (dropdown.style.visibility === 'hidden') {
+            dropdown.style.visibility = 'visible';
+            dropdown.style.opacity = '1';
+            dropdown.style.transform = 'translateY(0)';
+            arrow.style.transform = 'rotate(180deg)';
+        } else {
+            dropdown.style.visibility = 'hidden';
+            dropdown.style.opacity = '0';
+            dropdown.style.transform = 'translateY(-15px)';
+            arrow.style.transform = 'rotate(0deg)';
+        }
+    });
+
+    // Page mein kahin aur click karne par dropdown band ho jayega
+    document.addEventListener('click', function() {
+        const dropdown = document.getElementById('profileDropdown');
+        const arrow = document.getElementById('profileArrow');
+        if (dropdown && dropdown.style.visibility === 'visible') {
+            dropdown.style.visibility = 'hidden';
+            dropdown.style.opacity = '0';
+            dropdown.style.transform = 'translateY(-15px)';
+            arrow.style.transform = 'rotate(0deg)';
+        }
+    });
+
+    // Agar user premium hai, toh buttons ka text aur color change kar do taaki pata chale
+    if (localStorage.getItem('workwave_premium') === 'true') {
+        document.querySelectorAll('.premium-apply-btn').forEach(btn => {
+            btn.innerText = 'Apply Now (Premium 👑)';
+            btn.style.background = 'linear-gradient(45deg, #00ffcc, #00c853)';
+        });
+    }
+
+    document.getElementById('logoutBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        localStorage.removeItem('workwave_loggedIn');
+        localStorage.removeItem('workwave_premium'); // Logout karne par premium bhi reset ho jayega
+        alert('You have successfully logged out.');
+        window.location.reload();
+    });
+  }
+
+  // Real-time Live Search Filter
+  function performLiveSearch() {
+    const jobTitleInput = document.getElementById('searchTitleInput').value.toLowerCase().trim();
+    const locationInput = document.getElementById('searchLocationInput').value.toLowerCase().trim();
+    
+    const allJobs = document.querySelectorAll('.job-grid .job-card');
+    
+    document.getElementById('all').checked = true;
+
+    allJobs.forEach(function(job) {
+      const title = job.querySelector('h3').innerText.toLowerCase();
+      const locTextElem = job.querySelector('.job-loc') || job.querySelector('p');
+      const locText = locTextElem ? locTextElem.innerText.toLowerCase() : job.innerText.toLowerCase();
+
+      const matchTitle = jobTitleInput === "" || title.includes(jobTitleInput);
+      const matchLoc = locationInput === "" || locText.includes(locationInput);
+
+      if (matchTitle && matchLoc) {
+        job.classList.remove('hide-job');
+      } else {
+        job.classList.add('hide-job');
+      }
+    });
+  }
+  document.getElementById('searchTitleInput').addEventListener('input', performLiveSearch);
+  document.getElementById('searchLocationInput').addEventListener('input', performLiveSearch);
+  
+  document.getElementById('searchBtn').addEventListener('click', () => {
+    document.getElementById('available-jobs').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // Contact Form par functionality add karne ke liye
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const name = document.getElementById('contactName').value;
+    const email = document.getElementById('contactEmail').value;
+    const message = document.getElementById('contactMessage').value;
+
+    // Saving to localStorage as a mock database
+    const existingMessages = JSON.parse(localStorage.getItem('workwave_messages')) || [];
+    existingMessages.push({ name, email, message, date: new Date().toLocaleString() });
+    localStorage.setItem('workwave_messages', JSON.stringify(existingMessages));
+
+    const msgBox = document.getElementById('contactMsgBox');
+    msgBox.style.color = '#00c853';
+    msgBox.innerText = `Thank you, ${name}! Your message has been sent and securely saved.`;
+    msgBox.style.display = 'block';
+
+    this.reset(); // Form clear karna
+    setTimeout(() => msgBox.style.display = 'none', 4000);
+  });
+
+  // Subscribe Button par functionality add karne ke liye
+  document.getElementById('subscribeBtn').addEventListener('click', function() {
+    const email = document.querySelector('.newsletter-box input').value;
+    if (email) {
+      alert(`Success! ${email} has been subscribed to our newsletter.`);
+      document.querySelector('.newsletter-box input').value = '';
+    } else {
+      alert('Please enter your email to subscribe.');
+    }
+  });
+
+  // Social Icons working simulation
+  document.querySelectorAll('.social-icons a').forEach(icon => {
+    icon.addEventListener('click', function(e) {
+      e.preventDefault();
+      alert(`Opening WorkWave's ${this.innerText} page...`);
+    });
+  });
+
+  // Footer Support Links simulation (Privacy Policy, Help Center, etc.)
+  document.querySelectorAll('.footer-links:last-child ul li a').forEach(link => {
+    link.addEventListener('click', function(e) {
+        e.preventDefault();
+        alert(`Navigating to ${this.innerText} page...`);
+    });
+  });
+
+  // Premium Section JavaScript
+  const subBtn = document.getElementById('subBtn');
+  const paymentModal = document.getElementById('paymentModal');
+  const closePayment = document.getElementById('closePayment');
+  const confirmPaymentBtn = document.getElementById('confirmPaymentBtn');
+
+  subBtn.addEventListener('click', () => {
+    const loggedIn = localStorage.getItem('workwave_loggedIn');
+    if (loggedIn !== 'true') {
+       alert('Please login first to take a premium subscription.');
+       window.location.href = 'login.html';
+       return;
+    }
+    paymentModal.style.visibility = 'visible';
+    paymentModal.style.opacity = '1';
+  });
+
+  closePayment.addEventListener('click', () => {
+    paymentModal.style.visibility = 'hidden';
+    paymentModal.style.opacity = '0';
+  });
+
+  confirmPaymentBtn.addEventListener('click', () => {
+    confirmPaymentBtn.innerText = 'Verifying Payment...';
+    confirmPaymentBtn.style.opacity = '0.7';
+    setTimeout(() => {
+      alert('Payment Verified! Welcome to Premium! 🎉 You can now apply for unlimited jobs.');
+      paymentModal.style.visibility = 'hidden';
+      paymentModal.style.opacity = '0';
+      confirmPaymentBtn.innerText = 'I have paid (Confirm)';
+      confirmPaymentBtn.style.opacity = '1';
+      localStorage.setItem('workwave_premium', 'true');
+      
+      // Dropdown mein user role update karna
+      const roleSpan = document.querySelector('#profileDropdown span:nth-of-type(2)');
+      if(roleSpan) roleSpan.innerText = 'Current Role: Premium Member 👑';
+    }, 2000);
+  });
+
+  // Premium Jobs Apply Logic
+  document.querySelectorAll('.premium-apply-btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      const loggedIn = localStorage.getItem('workwave_loggedIn');
+      const isPremium = localStorage.getItem('workwave_premium');
+
+      if (loggedIn !== 'true') {
+        alert('Please login first to apply for premium jobs.');
+        window.location.href = 'login.html';
+        return;
+      }
+
+      if (isPremium !== 'true') {
+        alert('👑 This is a Premium Exclusive Job! Please take a premium subscription to apply.');
+        document.getElementById('premium').scrollIntoView({ behavior: 'smooth' });
+        const premiumBox = document.querySelector('.premium-box');
+        if(premiumBox) {
+            premiumBox.style.transform = 'scale(1.02)';
+            setTimeout(() => premiumBox.style.transform = 'scale(1)', 400);
+        }
+        return;
+      }
+
+      // Save premium job details temporarily
+      const card = this.closest('.job-card');
+      const title = card.querySelector('h3').innerText;
+      const pTag = card.querySelector('p');
+      const company = pTag ? pTag.innerText.split('•')[0].replace('Company:', '').trim() : 'WorkWave';
+      sessionStorage.setItem('current_applying_job', JSON.stringify({ title, company }));
+
+      window.location.href = 'apply.html';
+    });
+  });
+
+  // Post a Job Form Logic
+  document.getElementById('postJobForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const title = document.getElementById('pj-title').value;
+    const company = document.getElementById('pj-company').value;
+    const location = document.getElementById('pj-location').value;
+    const salary = document.getElementById('pj-salary').value;
+    const category = document.getElementById('pj-category').value;
+
+    const newJobHtml = `
+      <h3>${title}</h3>
+      <p>Company: ${company}</p>
+      <p class="job-loc">Location: ${location}</p>
+      <span>${salary}</span>
+      <button onclick="location.href='apply.html'" style="margin-top:10px; padding:8px 15px; background:#0077ff; color:white; border:none; border-radius:5px; cursor:pointer;">Apply</button>
+    `;
+
+    const jobCard = document.createElement('div');
+    jobCard.className = `job-card ${category}`;
+    jobCard.innerHTML = newJobHtml;
+
+    document.querySelector('.job-grid').appendChild(jobCard);
+    initSaveJobButtons(); // Nayi post hui job mein automatically save button add karne ke liye
+
+    const msgBox = document.getElementById('pj-msgBox');
+    msgBox.style.color = '#00c853';
+    msgBox.innerText = 'Success! Your job has been posted in the "Available Jobs" section.';
+    msgBox.style.display = 'block';
+
+    this.reset();
+    
+    setTimeout(() => {
+        msgBox.style.display = 'none';
+    }, 4000);
+  });
+
+  // Auto-Typing Effect for Hero Title
+  const heroTitle = document.getElementById('heroTitle');
+  if (heroTitle) {
+    const text = "Find Your Dream Job";
+    heroTitle.innerText = "";
+    let i = 0;
+    function typeWriter() {
+      if (i < text.length) {
+        heroTitle.innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 100);
+      }
+    }
+    setTimeout(typeWriter, 500); // 0.5 sec ke baad typing shuru hogi
+  }
+
+  // Back to Top Button Logic
+  const backToTopBtn = document.getElementById("backToTopBtn");
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) {
+      backToTopBtn.style.display = "block";
+    } else {
+      backToTopBtn.style.display = "none";
+    }
+  });
+  backToTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Dark Mode Logic
+  const darkModeToggle = document.getElementById('darkModeToggle');
+  const currentTheme = localStorage.getItem('workwave_theme');
+  if (currentTheme === 'dark') {
+    document.body.classList.add('dark-mode');
+    darkModeToggle.innerText = '☀️';
+  }
+  darkModeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+    let theme = 'light';
+    if (document.body.classList.contains('dark-mode')) {
+      theme = 'dark';
+      darkModeToggle.innerText = '☀️';
+    } else {
+      darkModeToggle.innerText = '🌙';
+    }
+    localStorage.setItem('workwave_theme', theme);
+  });
+
+  // Bookmark Toggle Menu
+  document.addEventListener('click', function(e) {
+    const toggle = e.target.closest('#bookmarkToggle');
+    const dropdown = document.getElementById('bookmarkDropdown');
+    
+    if (toggle && dropdown) {
+      if (dropdown.style.visibility === 'hidden' || !dropdown.style.visibility) {
+          dropdown.style.visibility = 'visible';
+          dropdown.style.opacity = '1';
+          dropdown.style.transform = 'translateY(0)';
+      } else {
+          dropdown.style.visibility = 'hidden';
+          dropdown.style.opacity = '0';
+          dropdown.style.transform = 'translateY(-15px)';
+      }
+    } else if (dropdown && !e.target.closest('#bookmarkContainer')) {
+       dropdown.style.visibility = 'hidden';
+       dropdown.style.opacity = '0';
+       dropdown.style.transform = 'translateY(-15px)';
+    }
+  });
+
+  // Pop-up Toast Message Function
+  function showToast(msg) {
+      let toast = document.getElementById('bookmarkToast');
+      if (!toast) {
+          toast = document.createElement('div');
+          toast.id = 'bookmarkToast';
+          toast.style.cssText = 'position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #333; color: white; padding: 12px 24px; border-radius: 30px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); z-index: 10000; font-weight: bold; transition: opacity 0.3s ease, bottom 0.3s ease;';
+          document.body.appendChild(toast);
+      }
+      toast.innerText = msg;
+      toast.style.display = 'block';
+      toast.style.opacity = '1';
+      toast.style.bottom = '30px';
+      
+      clearTimeout(toast.hideTimeout);
+      toast.hideTimeout = setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.bottom = '10px';
+          setTimeout(() => toast.style.display = 'none', 300);
+      }, 3000);
+  }
+
+  // Updated Bookmark Feature (Temp Save + Toast Message)
+  function initSaveJobButtons() {
+    document.querySelectorAll('.job-card').forEach((card) => {
+      card.style.position = 'relative';
+      if(card.querySelector('.save-btn')) return; // Duplicate save button se bachne ke liye
+
+      const title = card.querySelector('h3').innerText;
+      const companyText = card.querySelector('p') ? card.querySelector('p').innerText : 'WorkWave Job';
+      
+      const saveBtn = document.createElement('span');
+      saveBtn.className = 'save-btn';
+      saveBtn.innerHTML = '☆';
+      saveBtn.style.cssText = 'position: absolute; top: 15px; right: 15px; cursor: pointer; font-size: 24px; transition: 0.3s; color: #ffd700; text-shadow: 0 1px 3px rgba(0,0,0,0.2);';
+      saveBtn.title = 'Save Job';
+
+      saveBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const bookmarkList = document.getElementById('bookmarkList');
+        
+        if (this.innerHTML === '☆') {
+          this.innerHTML = '⭐';
+          this.title = 'Saved';
+          
+          if (bookmarkList.innerText === 'No bookmarks yet.') {
+              bookmarkList.innerHTML = '';
+          }
+          const item = document.createElement('div');
+          item.className = 'bookmark-item';
+          item.style.cssText = 'padding: 8px 0; border-bottom: 1px solid #eee; display: flex; flex-direction: column; text-align: left;';
+          item.innerHTML = `<strong style="color: #0077ff; font-size: 14px;">${title}</strong><span style="font-size: 12px; color: #777;">${companyText}</span>`;
+          bookmarkList.appendChild(item);
+          
+          showToast('Bookmark added successfully! 🔖');
+        } else {
+          this.innerHTML = '☆';
+          this.title = 'Save Job';
+          
+          const items = bookmarkList.querySelectorAll('.bookmark-item');
+          items.forEach(i => { if (i.innerHTML.includes(title)) i.remove(); });
+          if (bookmarkList.children.length === 0) bookmarkList.innerHTML = 'No bookmarks yet.';
+          
+          showToast('Bookmark removed!');
+        }
+      });
+      card.appendChild(saveBtn);
+    });
+  }
+  initSaveJobButtons();
+
+  // Job details ko temporary save karne ke liye taaki "apply.html" ko pata rahe konsi job hai
+  document.addEventListener('click', function(e) {
+    if (e.target.tagName.toLowerCase() === 'button' && e.target.innerText.includes('Apply')) {
+        const card = e.target.closest('.job-card');
+        if (card) {
+            const title = card.querySelector('h3') ? card.querySelector('h3').innerText : 'Job';
+            const pTag = card.querySelector('p');
+            const company = pTag ? pTag.innerText.split('•')[0].replace('Company:', '').trim() : 'WorkWave';
+            sessionStorage.setItem('current_applying_job', JSON.stringify({ title, company }));
+        }
+    }
+  });
+
+</script>
+
+</body>
+</html>

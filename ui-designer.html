@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI/UX Designer - Job Details</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg,#6a11cb,#2575fc);
+  padding:20px;
+  overflow:hidden;
+}
+
+/* Soft Color Blobs */
+body::before, body::after{
+  content:'';
+  position:absolute;
+  border-radius:50%;
+  filter: blur(90px);
+  z-index:0;
+}
+
+body::before{
+  width:260px;
+  height:260px;
+  background:#ff9a9e;
+  top:-70px;
+  left:-70px;
+  animation: float 6s ease-in-out infinite;
+}
+
+body::after{
+  width:220px;
+  height:220px;
+  background:#fad0c4;
+  bottom:-70px;
+  right:-70px;
+  animation: float 8s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-25px);}
+}
+
+/* Container */
+.container{
+  position:relative;
+  z-index:1;
+  max-width:650px;
+  width:100%;
+  padding:30px;
+  border-radius:20px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(25px);
+  box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+  color:#fff;
+  text-align:center;
+  animation: fadeIn 1s ease;
+}
+
+/* Gradient Border */
+.container::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:20px;
+  padding:1.5px;
+  background: linear-gradient(45deg,#ff9a9e,#fad0c4,#fbc2eb);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Heading */
+h1{
+  font-size:28px;
+  margin-bottom:12px;
+  letter-spacing:1px;
+}
+
+/* Info */
+.job-info p{
+  font-size:14px;
+  margin:5px 0;
+  opacity:0.9;
+}
+
+.job-info strong{
+  color:#ffb6c1;
+}
+
+/* Divider */
+.divider{
+  height:1px;
+  background: rgba(255,255,255,0.2);
+  margin:18px 0;
+}
+
+/* Cards */
+.job-card{
+  background: rgba(255,255,255,0.06);
+  padding:18px;
+  border-radius:15px;
+  margin-bottom:12px;
+  text-align:left;
+  transition:0.3s;
+}
+
+.job-card:hover{
+  transform: translateY(-6px) scale(1.01);
+  background: rgba(255,255,255,0.12);
+}
+
+/* Titles */
+.job-card h3{
+  color:#ffb6c1;
+  margin-bottom:8px;
+  font-size:15px;
+}
+
+/* List */
+.job-card ul{
+  list-style:none;
+}
+
+.job-card li{
+  margin:6px 0;
+  padding-left:18px;
+  position:relative;
+  transition:0.3s;
+}
+
+.job-card li::before{
+  content:"🎨";
+  position:absolute;
+  left:0;
+}
+
+.job-card li:hover{
+  transform: translateX(6px);
+  color:#ffd1dc;
+}
+
+/* Animation */
+@keyframes fadeIn{
+  from{
+    opacity:0;
+    transform: translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media(max-width:600px){
+  h1{
+    font-size:22px;
+  }
+}
+
+.modal-overlay{display:none;position:fixed;z-index:100;left:0;top:0;width:100%;height:100%;background-color:rgba(0,0,0,0.6);backdrop-filter:blur(5px);animation:fadeIn 0.5s}
+.modal-content{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(20,30,40,0.8);padding:30px;border-radius:15px;width:90%;max-width:500px;color:#fff;box-shadow:0 10px 40px rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.2)}
+.close-btn{color:#aaa;float:right;font-size:28px;font-weight:bold;cursor:pointer;transition:color .3s}
+.close-btn:hover,.close-btn:focus{color:#fff}
+.modal-content h2{margin-top:0;color:#ff9a9e;text-align:center}
+.modal-content p{text-align:center;margin-bottom:20px;opacity:.8}
+.form-group{margin-bottom:15px}
+.form-group input,.form-group textarea{width:100%;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.1);color:#fff;outline:none}
+.form-group input::placeholder,.form-group textarea::placeholder{color:#ccc}
+.form-group input[type=file]{padding:8px}
+.form-group label{display:block;margin-bottom:5px;font-size:14px}
+.submit-app-btn{width:100%;padding:12px;border:none;border-radius:25px;font-weight:bold;font-size:16px;cursor:pointer;transition:all .3s;background:linear-gradient(45deg,#ff9a9e,#fad0c4);color:#333}
+.submit-app-btn:hover{transform:scale(1.03);box-shadow:0 0 15px #ff9a9e}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>UI/UX Designer</h1>
+
+  <div class="job-info">
+    <p><strong>Company:</strong> Apple</p>
+    <p><strong>Location:</strong> Remote</p>
+    <p><strong>Salary:</strong> ₹50,000/month</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="job-card">
+    <h3>Job Description</h3>
+    <ul>
+      <li>Design intuitive user interfaces</li>
+      <li>Create wireframes & prototypes</li>
+      <li>Collaborate with developers</li>
+    </ul>
+  </div>
+
+  <div class="job-card">
+    <h3>Requirements</h3>
+    <ul>
+      <li>Figma, Adobe XD, Sketch</li>
+      <li>UX principles & responsive design</li>
+      <li>Strong visual design skills</li>
+    </ul>
+  </div>
+
+  <div class="job-card">
+    <h3>Experience</h3>
+    <ul>
+      <li>2+ years in UI/UX design</li>
+    </ul>
+  </div>
+
+  <div style="margin-top: 25px; display: flex; gap: 15px; justify-content: center;">
+    <button id="applyBtn" style="padding: 12px 30px; border: none; border-radius: 25px; background: linear-gradient(45deg, #ff9a9e, #fad0c4); color: #333; cursor: pointer; font-weight: bold; font-size: 15px; transition: transform 0.3s, box-shadow 0.3s; box-shadow: 0 5px 15px rgba(255, 154, 158, 0.3);">Apply Now</button>
+    <button onclick="window.location.href='index.html'" style="padding: 12px 30px; border: 1px solid rgba(255,255,255,0.4); border-radius: 25px; background: transparent; color: white; cursor: pointer; font-weight: bold; font-size: 15px; transition: transform 0.3s, background 0.3s;">Back to Home</button>
+  </div>
+
+</div>
+
+<script>
+  const applyBtn = document.getElementById('applyBtn');
+  applyBtn.addEventListener('mouseover', () => applyBtn.style.transform = 'scale(1.05)');
+  applyBtn.addEventListener('mouseout', () => applyBtn.style.transform = 'scale(1)');
+
+  applyBtn.addEventListener('click', function() {
+    const isLoggedIn = localStorage.getItem('workwave_loggedIn');
+    if (isLoggedIn === 'true') {
+        window.location.href = 'apply.html';
+    } else {
+        alert('Please login to apply for this job.');
+        window.location.href = 'login.html';
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blockchain Developer - Job Details</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{ margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+body{ min-height:100vh; display:flex; justify-content:center; align-items:center; background: linear-gradient(135deg, #1d2b34, #000000); padding:20px; overflow:hidden; }
+body::before, body::after{ content:''; position:absolute; border-radius:50%; filter: blur(90px); z-index:0; }
+body::before{ width:300px; height:300px; background:#ffd700; top:-80px; left:-80px; animation: float 6s ease-in-out infinite; }
+body::after{ width:250px; height:250px; background:#ffaa00; bottom:-80px; right:-80px; animation: float 8s ease-in-out infinite; }
+@keyframes float{ 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-25px);} }
+.container{ position:relative; z-index:1; max-width:650px; width:100%; padding:35px 25px; border-radius:20px; background: rgba(255,255,255,0.08); backdrop-filter: blur(25px); box-shadow: 0 15px 50px rgba(0,0,0,0.4); color:#fff; animation: fadeIn 1s ease; }
+.container::before{ content:""; position:absolute; inset:0; border-radius:20px; padding:1.5px; background: linear-gradient(45deg,#ffd700,#ffaa00,#f0c040); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+h1{ text-align:center; font-size:28px; margin-bottom:10px; letter-spacing:1px; color: #ffd700; }
+.job-info{ text-align:center; }
+.job-info p{ font-size:14px; margin:5px 0; opacity:0.9; }
+.job-info strong{ color:#ffd700; }
+.divider{ height:1px; background: rgba(255,255,255,0.2); margin:18px 0; }
+.job-card{ background: rgba(255,215,0,0.06); padding:18px; border-radius:15px; margin-bottom:12px; transition:0.3s; }
+.job-card:hover{ transform: translateY(-6px) scale(1.01); background: rgba(255,215,0,0.12); }
+.job-card h3{ color:#ffd700; margin-bottom:8px; font-size:15px; }
+.job-card ul{ list-style:none; }
+.job-card li{ font-size:14px; margin:6px 0; padding-left:18px; position:relative; transition:0.3s; }
+.job-card li:hover{ transform: translateX(6px); color:#ffaa00; }
+.job-card li::before{ content:"🔗"; position:absolute; left:0; font-size:12px; }
+@keyframes fadeIn{ from{ opacity:0; transform: translateY(20px); } to{ opacity:1; transform: translateY(0); } }
+@media(max-width:600px){ h1{ font-size:22px; } }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Blockchain Developer 👑</h1>
+
+  <div class="job-info">
+    <p><strong>Company:</strong> Web3 Corp</p>
+    <p><strong>Location:</strong> Remote</p>
+    <p><strong>Salary:</strong> $12000/month</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="job-card">
+    <h3>Job Description</h3>
+    <ul>
+      <li>Design and implement blockchain-based solutions.</li>
+      <li>Develop smart contracts and decentralized applications (dApps).</li>
+      <li>Ensure the security and performance of the network.</li>
+    </ul>
+  </div>
+
+  <div class="job-card">
+    <h3>Requirements</h3>
+    <ul>
+      <li>Experience with Solidity, Rust, or Go.</li>
+      <li>Deep knowledge of Ethereum, Hyperledger, or other chains.</li>
+      <li>Strong understanding of cryptography and security principles.</li>
+    </ul>
+  </div>
+
+  <div class="job-card">
+    <h3>Experience</h3>
+    <ul>
+      <li>3+ years in blockchain development.</li>
+    </ul>
+  </div>
+
+  <div style="margin-top: 25px; display: flex; gap: 15px; justify-content: center;">
+    <button id="applyBtn" style="padding: 12px 30px; border: none; border-radius: 25px; background: linear-gradient(45deg, #ffd700, #ffaa00); color: #000; cursor: pointer; font-weight: bold; font-size: 15px; transition: transform 0.3s, box-shadow 0.3s; box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);">Apply Now</button>
+    <button onclick="window.location.href='index.html'" style="padding: 12px 30px; border: 1px solid rgba(255,255,255,0.4); border-radius: 25px; background: transparent; color: white; cursor: pointer; font-weight: bold; font-size: 15px; transition: transform 0.3s, background 0.3s;">Back to Home</button>
+  </div>
+
+</div>
+
+<script>
+  const applyBtn = document.getElementById('applyBtn');
+  applyBtn.addEventListener('mouseover', () => applyBtn.style.transform = 'scale(1.05)');
+  applyBtn.addEventListener('mouseout', () => applyBtn.style.transform = 'scale(1)');
+
+  applyBtn.addEventListener('click', function() {
+    const loggedIn = localStorage.getItem('workwave_loggedIn');
+    const isPremium = localStorage.getItem('workwave_premium');
+
+    if (loggedIn !== 'true') {
+      alert('Please login first to apply for premium jobs.');
+      window.location.href = 'login.html';
+      return;
+    }
+
+    if (isPremium !== 'true') {
+      alert('👑 This is a Premium Exclusive Job! Please take a premium subscription to apply.');
+      // Redirect to home and pass a parameter to scroll
+      window.location.href = 'index.html?action=showPremium';
+      return;
+    }
+
+    window.location.href = 'apply.html';
+  });
+</script>
+</body>
+</html>
+
+```
+
+**`cybersecurity-lead.html`**
+```diff

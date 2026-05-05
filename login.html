@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WorkWave Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  overflow:hidden;
+}
+
+/* Animated Background Blobs */
+body::before, body::after{
+  content:'';
+  position:absolute;
+  border-radius:50%;
+  filter: blur(120px);
+  animation: move 8s infinite alternate;
+}
+
+body::before{
+  width:300px;
+  height:300px;
+  background:#00c6ff;
+  top:-80px;
+  left:-80px;
+}
+
+body::after{
+  width:250px;
+  height:250px;
+  background:#0072ff;
+  bottom:-80px;
+  right:-80px;
+}
+
+@keyframes move{
+  from{transform:translateY(0);}
+  to{transform:translateY(40px);}
+}
+
+/* Card */
+.login-card{
+  width:100%;
+  max-width:400px;
+  padding:40px 30px;
+  border-radius:20px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(25px);
+  box-shadow:0 20px 60px rgba(0,0,0,0.5);
+  text-align:center;
+  color:#fff;
+  animation: fadeIn 1s ease;
+}
+
+/* Heading */
+h2{
+  margin-bottom:25px;
+  animation: slideDown 0.8s ease;
+}
+
+/* Input Group */
+.input-group{
+  position:relative;
+  margin:18px 0;
+}
+
+.input-group input{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:10px;
+  background: rgba(255,255,255,0.1);
+  color:#fff;
+  outline:none;
+  transition:0.3s;
+}
+
+/* Glow on focus */
+.input-group input:focus{
+  background: rgba(255,255,255,0.2);
+  box-shadow:0 0 10px #00c6ff;
+}
+
+/* Floating Label */
+.input-group label{
+  position:absolute;
+  left:12px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#ccc;
+  font-size:13px;
+  pointer-events:none;
+  transition:0.3s;
+}
+
+.input-group input:focus + label,
+.input-group input:valid + label{
+  top:-8px;
+  font-size:11px;
+  color:#00c6ff;
+}
+
+/* Button */
+button{
+  width:100%;
+  padding:13px;
+  margin-top:20px;
+  border:none;
+  border-radius:25px;
+  background: linear-gradient(45deg,#00c6ff,#0072ff);
+  color:#fff;
+  font-size:15px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform: scale(1.07);
+  box-shadow:0 0 20px #00c6ff;
+}
+
+/* Link */
+.signup-link{
+  margin-top:15px;
+  font-size:13px;
+}
+
+.signup-link a{
+  color:#00c6ff;
+  text-decoration:none;
+}
+
+.signup-link a:hover{
+  text-decoration:underline;
+}
+
+/* Animations */
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes slideDown{
+  from{opacity:0; transform:translateY(-20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* Responsive */
+@media(max-width:400px){
+  .login-card{
+    padding:25px 15px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="login-card">
+
+  <h2>Login to WorkWave</h2>
+
+  <!-- Message Box for Alerts -->
+  <div id="msgBox" style="margin-bottom: 15px; font-size: 14px; font-weight: bold; display: none;"></div>
+
+  <!-- novalidate add kiya taaki JS apna custom alert show kar sake -->
+  <form id="loginForm" novalidate>
+
+    <div class="input-group">
+      <input type="email" name="email" required>
+      <label>Email</label>
+    </div>
+
+    <div class="input-group">
+      <input type="password" name="password" required>
+      <label>Password</label>
+    </div>
+
+    <button type="submit">Login</button>
+
+  </form>
+
+  <p class="signup-link">
+    Don't have an account? <a href="signup.html">Sign Up</a>
+  </p>
+</div>
+
+<script>
+  document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault(); // Page reload hone se rokne ke liye
+    
+    const msgBox = document.getElementById('msgBox');
+    const email = document.querySelector('input[name="email"]').value;
+    const password = document.querySelector('input[name="password"]').value;
+
+    if (!email || !password) {
+      msgBox.style.display = 'block';
+      msgBox.style.color = '#ff4b2b'; // Red color for missing input
+      msgBox.innerText = 'Please enter your Email and Password!';
+      return; // Agar input khali hai toh yahi ruk jaye
+    }
+
+    // Check kar rahe hain ki user ne pehle signup kiya hai ya nahi
+    const userData = localStorage.getItem('workwave_user');
+    
+    if (!userData) {
+      msgBox.style.display = 'block';
+      msgBox.style.color = '#ffd700'; // Yellow warning
+      msgBox.innerText = 'Account not found! Redirecting to signup...';
+      setTimeout(() => { window.location.href = 'signup.html'; }, 1500); // 1.5s delay
+      return; // Aage ka code run hone se rokne ke liye
+    }
+
+    const storedUser = JSON.parse(userData);
+
+    // Check karna ki email aur password sahi hain ya nahi
+    if (storedUser.email !== email || storedUser.password !== password) {
+      msgBox.style.display = 'block';
+      msgBox.style.color = '#ff4b2b'; // Red error
+      msgBox.innerText = 'Invalid Email or Password! Please try again.';
+      return;
+    }
+
+    // Status set kar rahe hain ki user logged in hai
+    localStorage.setItem('workwave_loggedIn', 'true');
+
+    msgBox.style.display = 'block';
+    msgBox.style.color = '#00ffcc'; // Green/Cyan for success
+    msgBox.innerText = 'Login Successful! Welcome back to WorkWave.';
+    setTimeout(() => { window.location.href = 'index.html'; }, 1000); // 1s delay
+  });
+</script>
+
+</body>
+</html>

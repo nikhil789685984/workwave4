@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Backend Developer - Job Details</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg, #1f1c2c, #928dab);
+  padding:20px;
+}
+
+.container{
+  position:relative;
+  max-width:650px;
+  width:100%;
+  padding:30px;
+  border-radius:20px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  color:#fff;
+  animation: fadeIn 1s ease;
+}
+
+.container::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:20px;
+  padding:2px;
+  background: linear-gradient(45deg,#ff416c,#ff4b2b,#ffd700);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+h1{
+  text-align:center;
+  margin-bottom:20px;
+  font-size:28px;
+}
+
+.job-info{
+  text-align:center;
+  margin-bottom:15px;
+}
+
+.job-info p{
+  margin:6px 0;
+  font-size:15px;
+}
+
+.job-info strong{
+  color:#ffd700;
+}
+
+.job-card{
+  background: rgba(0,0,0,0.25);
+  padding:18px;
+  border-radius:15px;
+  margin-bottom:12px;
+  transition:0.3s;
+}
+
+.job-card:hover{
+  transform: translateY(-5px);
+  background: rgba(0,0,0,0.4);
+}
+
+.job-card h3{
+  color:#ffd700;
+  margin-bottom:8px;
+  font-size:16px;
+}
+
+.job-card ul{
+  padding-left:15px;
+}
+
+.job-card li{
+  font-size:14px;
+  margin:5px 0;
+}
+
+@keyframes fadeIn{
+  from{
+    opacity:0;
+    transform: translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform: translateY(0);
+  }
+}
+
+@media(max-width:600px){
+  h1{
+    font-size:22px;
+  }
+}
+
+.modal-overlay{display:none;position:fixed;z-index:100;left:0;top:0;width:100%;height:100%;background-color:rgba(0,0,0,0.6);backdrop-filter:blur(5px);animation:fadeIn 0.5s}
+.modal-content{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(20,30,40,0.8);padding:30px;border-radius:15px;width:90%;max-width:500px;color:#fff;box-shadow:0 10px 40px rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.2)}
+.close-btn{color:#aaa;float:right;font-size:28px;font-weight:bold;cursor:pointer;transition:color .3s}
+.close-btn:hover,.close-btn:focus{color:#fff}
+.modal-content h2{margin-top:0;color:#ffd700;text-align:center}
+.modal-content p{text-align:center;margin-bottom:20px;opacity:.8}
+.form-group{margin-bottom:15px}
+.form-group input,.form-group textarea{width:100%;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.1);color:#fff;outline:none}
+.form-group input::placeholder,.form-group textarea::placeholder{color:#ccc}
+.form-group input[type=file]{padding:8px}
+.form-group label{display:block;margin-bottom:5px;font-size:14px}
+.submit-app-btn{width:100%;padding:12px;border:none;border-radius:25px;font-weight:bold;font-size:16px;cursor:pointer;transition:all .3s;background:linear-gradient(45deg,#ff416c,#ff4b2b);color:#fff}
+.submit-app-btn:hover{transform:scale(1.03);box-shadow:0 0 15px #ff416c}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  
+  <h1>Backend Developer</h1>
+
+  <div class="job-info">
+    <p><strong>Company:</strong> Amazon</p>
+    <p><strong>Location:</strong> USA</p>
+    <p><strong>Salary:</strong> ₹70,000/month</p>
+  </div>
+
+  <div class="job-card">
+    <h3>Job Description</h3>
+    <ul>
+      <li>Build and maintain server-side applications and APIs</li>
+      <li>Optimize applications for speed and scalability</li>
+      <li>Collaborate with frontend developers</li>
+    </ul>
+  </div>
+
+  <div class="job-card">
+    <h3>Requirements</h3>
+    <ul>
+      <li>Node.js, Express, Database knowledge</li>
+      <li>REST APIs & Microservices</li>
+      <li>Security & Data Protection</li>
+    </ul>
+  </div>
+
+  <div class="job-card">
+    <h3>Experience</h3>
+    <ul>
+      <li>3+ years as Backend Developer</li>
+    </ul>
+  </div>
+
+  <div style="margin-top: 25px; display: flex; gap: 15px; justify-content: center;">
+    <button id="applyBtn" style="padding: 12px 30px; border: none; border-radius: 25px; background: linear-gradient(45deg, #ff416c, #ff4b2b); color: white; cursor: pointer; font-weight: bold; font-size: 15px; transition: transform 0.3s, box-shadow 0.3s; box-shadow: 0 5px 15px rgba(255, 65, 108, 0.3);">Apply Now</button>
+    <button onclick="window.location.href='index.html'" style="padding: 12px 30px; border: 1px solid rgba(255,255,255,0.4); border-radius: 25px; background: transparent; color: white; cursor: pointer; font-weight: bold; font-size: 15px; transition: transform 0.3s, background 0.3s;">Back to Home</button>
+  </div>
+
+</div>
+
+<script>
+  const applyBtn = document.getElementById('applyBtn');
+  applyBtn.addEventListener('mouseover', () => applyBtn.style.transform = 'scale(1.05)');
+  applyBtn.addEventListener('mouseout', () => applyBtn.style.transform = 'scale(1)');
+
+  applyBtn.addEventListener('click', function() {
+    const isLoggedIn = localStorage.getItem('workwave_loggedIn');
+    if (isLoggedIn === 'true') {
+        window.location.href = 'apply.html';
+    } else {
+        alert('Please login to apply for this job.');
+        window.location.href = 'login.html';
+    }
+  });
+</script>
+</body>
+</html>

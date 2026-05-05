@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Submit Application - WorkWave</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  body {
+    background: linear-gradient(135deg, #0077ff, #00c6ff);
+    background-attachment: fixed;
+    color: #333;
+    padding: 40px 20px;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Animated Floating Background Blobs */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -50px; left: -50px;
+    width: 350px; height: 350px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    filter: blur(80px);
+    animation: float 6s infinite alternate;
+    z-index: -1;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -50px; right: -50px;
+    width: 450px; height: 450px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    filter: blur(100px);
+    animation: float 8s infinite alternate-reverse;
+    z-index: -1;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0px) translateX(0px); }
+    100% { transform: translateY(40px) translateX(30px); }
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  header h1 {
+    color: #fff;
+    font-size: 38px;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    letter-spacing: 1px;
+  }
+
+  .apply-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+  }
+
+  .job-header {
+    border-bottom: 2px solid #eef2ff;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+  }
+
+  .job-header h2 {
+    font-size: 28px;
+    color: #1a1a1a;
+  }
+
+  .job-header p {
+    font-size: 16px;
+    color: #666;
+    margin-top: 5px;
+  }
+
+  .form-section-title {
+    font-size: 18px;
+    color: #0077ff;
+    margin-bottom: 15px;
+    margin-top: 30px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .full-width {
+    grid-column: span 2;
+  }
+
+  .input-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 8px;
+  }
+
+  .input-group input, .input-group select, .input-group textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fafbfe;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+  }
+
+  .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+    border-color: #0077ff;
+    box-shadow: 0 0 8px rgba(0,119,255,0.2);
+    background: white;
+  }
+
+  .btn-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+  }
+
+  .submit-btn {
+    padding: 15px 40px;
+    background: linear-gradient(135deg, #0077ff, #00c6ff);
+    color: white;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    border-radius: 30px;
+    box-shadow: 0 5px 15px rgba(0, 119, 255, 0.3);
+  }
+
+  .submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 119, 255, 0.4);
+  }
+
+  .cancel-btn {
+    color: #777;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+
+  .cancel-btn:hover {
+    color: #ff4b2b;
+  }
+
+  @media (max-width: 768px) {
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+    .full-width {
+      grid-column: span 1;
+    }
+    .apply-container {
+      padding: 30px 20px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>WorkWave</h1>
+</header>
+
+<div class="apply-container">
+  <div class="job-header">
+    <h2 id="formJobTitle">Submit Application</h2>
+    <p id="formCompany">🏢 WorkWave Portal</p>
+  </div>
+
+  <form id="applicationForm">
+    
+    <h3 class="form-section-title">Personal Information</h3>
+    <div class="form-grid">
+      <div class="input-group">
+        <label>First Name *</label>
+        <input type="text" id="appFirstName" placeholder="John" required>
+      </div>
+      <div class="input-group">
+        <label>Last Name *</label>
+        <input type="text" id="appLastName" placeholder="Doe" required>
+      </div>
+      <div class="input-group">
+        <label>Email Address *</label>
+        <input type="email" id="appEmail" placeholder="john.doe@example.com" required>
+      </div>
+      <div class="input-group">
+        <label>Phone Number *</label>
+        <input type="tel" placeholder="+91 9876543210" required>
+      </div>
+    </div>
+
+    <h3 class="form-section-title">Professional Details</h3>
+    <div class="form-grid">
+      <div class="input-group">
+        <label>LinkedIn Profile URL</label>
+        <input type="url" placeholder="https://linkedin.com/in/username">
+      </div>
+      <div class="input-group">
+        <label>Portfolio / Website</label>
+        <input type="url" placeholder="https://yourportfolio.com">
+      </div>
+      <div class="input-group">
+        <label>Years of Experience *</label>
+        <select required>
+          <option value="" disabled selected>Select Experience</option>
+          <option value="fresher">Fresher (0 years)</option>
+          <option value="1-3">1 to 3 Years</option>
+          <option value="3-5">3 to 5 Years</option>
+          <option value="5+">5+ Years</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label>Highest Education</label>
+        <input type="text" placeholder="e.g. B.Tech in Computer Science">
+      </div>
+    </div>
+
+    <h3 class="form-section-title">Resume & Cover Letter</h3>
+    <div class="form-grid">
+      <div class="input-group full-width">
+        <label>Upload Resume (PDF/DOCX) *</label>
+        <input type="file" accept=".pdf,.doc,.docx" required style="padding: 10px; background: white;">
+      </div>
+      <div class="input-group full-width">
+        <label>Cover Letter</label>
+        <textarea rows="5" placeholder="Tell us why you are the best fit for this role..."></textarea>
+      </div>
+    </div>
+
+    <div class="btn-container">
+      <a href="index.html" class="cancel-btn">← Cancel & Go Back</a>
+      <button type="submit" class="submit-btn">Submit Application ✓</button>
+    </div>
+
+  </form>
+</div>
+
+<script>
+  // 1. Fetching Job Data from session
+  const currentJob = JSON.parse(sessionStorage.getItem('current_applying_job')) || { title: 'General Position', company: 'WorkWave' };
+  
+  document.getElementById('formJobTitle').innerText = `Apply for ${currentJob.title}`;
+  document.getElementById('formCompany').innerText = `🏢 Hiring at ${currentJob.company}`;
+
+  // 2. Fetching Logged in User Data to auto-fill form
+  const loggedInUser = JSON.parse(localStorage.getItem('workwave_user'));
+  if (loggedInUser) {
+      const names = loggedInUser.name.split(' ');
+      document.getElementById('appFirstName').value = names[0] || '';
+      document.getElementById('appLastName').value = names.slice(1).join(' ') || '';
+      document.getElementById('appEmail').value = loggedInUser.email || '';
+  }
+
+  // 3. Submit Flow -> Saving directly to Profile!
+  document.getElementById('applicationForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      let appliedJobs = JSON.parse(localStorage.getItem('workwave_applied_jobs')) || [];
+      
+      // Agar user ne uss job par pehle apply nahi kiya hai, tabhi profile mein add karo
+      if (!appliedJobs.some(j => j.title === currentJob.title)) {
+          appliedJobs.push({ title: currentJob.title, company: currentJob.company, status: 'Under Review', class: 'review' });
+          localStorage.setItem('workwave_applied_jobs', JSON.stringify(appliedJobs));
+      }
+      
+      // Application submit hone ke baad seedha Profile page par bhej do!
+      alert(`🎉 Success! Your comprehensive application for ${currentJob.title} has been submitted.`);
+      window.location.href = 'profile.html';
+  });
+</script>
+
+</body>
+</html>
